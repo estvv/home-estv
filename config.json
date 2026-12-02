@@ -15,8 +15,8 @@
       "id": "about",
       "name": "About me",
       "description": "Personal portfolio and resume showcasing career and technical skills",
-      "url": "https://about.estv.fr",
-      "checkUrl": "https://about.estv.fr/health",
+      "url": "https://estv.fr",
+      "checkUrl": "https://estv.fr/health",
       "category": "me"
     },
     {

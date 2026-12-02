@@ -1,5 +1,4 @@
 const express = require('express');
-const cors = require('cors');
 const config = require('./config');
 const StatusService = require('./services/statusService');
 const routes = require('./routes');
@@ -13,7 +12,6 @@ const statusService = new StatusService({
   timeout: config.check.timeout
 });
 
-app.use(cors());
 app.use(express.json());
 
 const apiRouter = express.Router();
