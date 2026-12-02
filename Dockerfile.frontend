@@ -1,8 +1,9 @@
-# The dashboard page and the list of services: only these are served.
+# The dashboard page, its previews and the list of services: only these are served.
 FROM nginx:alpine
 
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY frontend/index.html /usr/share/nginx/html/index.html
+COPY frontend/previews /usr/share/nginx/html/previews
 COPY config.json /usr/share/nginx/html/config.json
 
 EXPOSE 80

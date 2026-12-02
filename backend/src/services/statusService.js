@@ -27,11 +27,12 @@ class StatusService {
     const results = await Promise.all(
       services.map(async (service) => {
         const url = service.checkUrl || service.url;
-        const status = await checkUrl(url, this.timeout);
+        const { status, ms } = await checkUrl(url, this.timeout);
         return {
           id: service.id,
           name: service.name,
-          status
+          status,
+          ms
         };
       })
     );

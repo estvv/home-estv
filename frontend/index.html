@@ -1,211 +1,278 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @keyframes pulse-green {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
-            50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-        }
-        @keyframes pulse-red {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
-            50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
-        }
-        .pulse-online {
-            animation: pulse-green 2s infinite;
-        }
-        .pulse-offline {
-            animation: pulse-red 2s infinite;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · estv</title>
+  <meta name="description" content="Every service hosted on estv.fr.">
+  <script>
+    // Saved theme before the first paint (light by default).
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --card: #ffffff;
+      --fg: #161616;
+      --muted: #8a8780;
+      --line: #e2e0da;
+      --line-strong: #c9c6bf;
+      --shot: #eceae5;
+      --online: #2f9e44;
+      --offline: #e03131;
+      --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --pad: clamp(16px, 3vw, 40px);
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --bg: #141413;
+      --card: #1b1b1a;
+      --fg: #ecebe7;
+      --muted: #85837d;
+      --line: #2a2927;
+      --line-strong: #46443f;
+      --shot: #222220;
+      --online: #51cf66;
+      --offline: #ff6b6b;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.45 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .muted { color: var(--muted); }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+
+    /* Header */
+    header { padding: clamp(56px, 10vh, 112px) 0 clamp(40px, 6vh, 64px); }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    h1 { font-size: clamp(44px, 7vw, 88px); line-height: .95; font-weight: 500; letter-spacing: -.05em; }
+    .subtitle { margin-top: 18px; font-size: 17px; color: var(--muted); max-width: 440px; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .theme-toggle:hover { color: var(--fg); }
+    .knob { width: 28px; height: 16px; border-radius: 8px; border: 1px solid currentColor; position: relative; }
+    .knob::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px;
+      border-radius: 50%; background: currentColor; transition: transform .25s;
+    }
+    [data-theme="dark"] .knob::after { transform: translateX(12px); }
+
+    /* Sections */
+    section { margin-bottom: clamp(48px, 8vh, 88px); }
+    .section-head {
+      display: flex; align-items: baseline; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 20px;
+      border-bottom: 1px solid var(--line-strong);
+      font-size: 14px;
+    }
+    .section-head h2 { font: inherit; font-weight: 500; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+    /* Card */
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .card:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, .06); }
+    .card:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+    .shot {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--shot);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .shot img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top;
+      display: block; transition: transform .4s;
+    }
+    .card:hover .shot img { transform: scale(1.03); }
+    /* No preview yet: the initial and the address. */
+    .placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      color: var(--muted);
+    }
+    .placeholder .letter { font-size: 56px; font-weight: 500; letter-spacing: -.04em; color: var(--line-strong); line-height: 1; }
+    .placeholder .host { font-size: 13px; }
+
+    .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .name { font-weight: 600; font-size: 16px; letter-spacing: -.01em; }
+    .desc {
+      color: var(--muted); font-size: 14px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .meta { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+    .host-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
+    .status.online .dot { background: var(--online); box-shadow: 0 0 0 3px color-mix(in srgb, var(--online) 18%, transparent); }
+    .status.offline { color: var(--offline); }
+    .status.offline .dot { background: var(--offline); }
+
+    .badge {
+      flex-shrink: 0;
+      padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      font-size: 12px; color: var(--muted); white-space: nowrap;
+    }
+    .badge.account, .badge.own { color: var(--fg); }
+
+    footer { padding: 24px 0 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a:hover { color: var(--fg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
-<body class="bg-white text-neutral-500 antialiased min-h-screen">
-    <div class="max-w-2xl mx-auto px-6 py-16">
-        <header class="mb-16 text-center">
-            <h1 class="text-2xl font-bold text-black mb-1">Home</h1>
-            <p id="siteSubtitle" class="text-neutral-400 text-sm"></p>
-        </header>
-
-        <div id="servicesList" class="space-y-3">
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <div>
+          <h1 id="title">estv</h1>
+          <p class="subtitle" id="subtitle"></p>
         </div>
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><span class="knob"></span></button>
+      </div>
+    </header>
 
-        <footer class="mt-16 text-neutral-400 text-xs text-center">
-            <p>Last updated: <span id="lastUpdate">--</span></p>
-        </footer>
-    </div>
+    <main id="sections"></main>
 
-    <script defer src="https://analytics.estv.fr/script.js" data-website-id="1d26323a-3226-4ef2-80a1-e326be7e38a1"></script>
-    <script>
-        let config = null;
+    <footer>
+      <a href="https://estv.fr">estv.fr</a>
+    </footer>
+  </div>
 
-        function createServiceRow(service) {
-            const row = document.createElement('a');
-            row.href = service.url;
-            row.target = '_blank';
-            row.rel = 'noopener noreferrer';
-            row.className = 'flex items-center justify-between py-3 px-4 rounded-lg border border-neutral-200 hover:bg-neutral-50 transition-colors duration-150';
-            row.setAttribute('data-service-id', service.id);
+  <script defer src="https://analytics.estv.fr/script.js" data-website-id="1d26323a-3226-4ef2-80a1-e326be7e38a1"></script>
+  <script>
+    const REFRESH_MS = 30_000;
+    let services = [];
 
-            row.innerHTML = `
-                <div class="flex-1 min-w-0">
-                    <div class="text-black text-sm font-medium">${service.name}</div>
-                    <div class="text-neutral-400 text-xs mt-0.5">${service.url.replace('https://', '')}</div>
-                    ${service.description ? `<div class="text-neutral-500 text-xs mt-1">${service.description}</div>` : ''}
-                </div>
-                <div class="status-indicator ml-4" data-service="${service.id}">
-                    <span class="checking flex items-center gap-2 text-neutral-400 text-xs">
-                        <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
-                        Checking
-                    </span>
-                    <span class="online hidden flex items-center gap-2 text-green-600 text-xs">
-                        <span class="w-2 h-2 rounded-full bg-green-500 pulse-online"></span>
-                        Online
-                    </span>
-                    <span class="offline hidden flex items-center gap-2 text-red-600 text-xs">
-                        <span class="w-2 h-2 rounded-full bg-red-500 pulse-offline"></span>
-                        Offline
-                    </span>
-                </div>
-            `;
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    const hostOf = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-            return row;
-        }
+    // The preview image a person dropped in previews/ (previews/<id>.webp by
+    // default); until there is one, the initial and the address.
+    function preview(service) {
+      const box = el('div', 'shot');
+      const fallback = el('div', 'placeholder');
+      fallback.append(el('span', 'letter', service.name[0]), el('span', 'host', hostOf(service.url)));
+      const img = new Image();
+      img.alt = `Preview of ${service.name}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.src = service.preview || `previews/${service.id}.webp`;
+      img.onerror = () => img.replaceWith(fallback);
+      box.append(img);
+      return box;
+    }
 
-        function updateStatusUI(serviceId, status) {
-            const indicator = document.querySelector(`[data-service="${serviceId}"]`);
-            if (!indicator) return;
+    function card(service, access) {
+      const a = el('a', 'card');
+      a.href = service.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
 
-            const checking = indicator.querySelector('.checking');
-            const online = indicator.querySelector('.online');
-            const offline = indicator.querySelector('.offline');
+      const body = el('div', 'body');
+      const titleRow = el('div', 'title-row');
+      const status = el('span', 'status');
+      status.dataset.service = service.id;
+      status.append(el('span', 'dot'), el('span', 'label', '…'));
+      titleRow.append(el('span', 'name', service.name), status);
 
-            checking.classList.add('hidden');
-            online.classList.add('hidden');
-            offline.classList.add('hidden');
+      const meta = el('div', 'meta');
+      meta.append(el('span', 'host-text', hostOf(service.url)));
+      if (service.access) meta.append(el('span', `badge ${service.access}`, access[service.access] ?? service.access));
 
-            if (status === 'online') {
-                online.classList.remove('hidden');
-            } else if (status === 'offline') {
-                offline.classList.remove('hidden');
-            } else {
-                checking.classList.remove('hidden');
-            }
-        }
+      body.append(titleRow);
+      if (service.description) body.append(el('p', 'desc', service.description));
+      body.append(meta);
+      a.append(preview(service), body);
+      return a;
+    }
 
-        async function checkAllServices() {
-            try {
-                const response = await fetch('/api/status');
-                const data = await response.json();
+    function render(config) {
+      document.getElementById('title').textContent = config.site.title;
+      document.getElementById('subtitle').textContent = config.site.subtitle;
+      const root = document.getElementById('sections');
+      root.replaceChildren();
+      for (const category of config.categories) {
+        const items = config.services.filter((s) => s.category === category.id);
+        if (!items.length) continue;
+        const section = el('section');
+        const head = el('div', 'section-head');
+        head.append(el('h2', '', category.name), el('span', 'muted', String(items.length)));
+        const grid = el('div', 'grid');
+        items.forEach((s) => grid.append(card(s, config.access ?? {})));
+        section.append(head, grid);
+        root.append(section);
+      }
+    }
 
-                data.services.forEach(service => {
-                    updateStatusUI(service.id, service.status);
-                });
+    function showStatus(id, status, ms) {
+      const node = document.querySelector(`.status[data-service="${id}"]`);
+      if (!node) return;
+      node.classList.toggle('online', status === 'online');
+      node.classList.toggle('offline', status === 'offline');
+      node.querySelector('.label').textContent =
+        status === 'online' ? (ms != null ? `${ms} ms` : 'Online') : status === 'offline' ? 'Offline' : '…';
+    }
 
-                const now = new Date(data.timestamp);
-                document.getElementById('lastUpdate').textContent = now.toLocaleTimeString();
-            } catch (error) {
-                console.error('Status check failed:', error);
-                if (config && config.services) {
-                    config.services.forEach(s => updateStatusUI(s.id, 'offline'));
-                }
-            }
-        }
+    async function refresh() {
+      try {
+        const res = await fetch('/api/status', { cache: 'no-store' });
+        const data = await res.json();
+        for (const s of data.services) showStatus(s.id, s.status, s.ms);
+      } catch {
+        // No status this time: the dots stay as they were.
+      }
+    }
 
-        function createCategoryHeader(categoryName) {
-            const header = document.createElement('div');
-            header.className = 'text-neutral-400 text-xs font-medium uppercase tracking-wider mb-2 mt-6 first:mt-0';
-            header.textContent = categoryName;
-            return header;
-        }
+    // Theme switch (light by default, choice remembered).
+    const root = document.documentElement;
+    const toggle = document.querySelector('.theme-toggle');
+    const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    sync();
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme);
+      sync();
+    });
 
-        function groupServicesByCategory(services, categories) {
-            const groups = new Map();
-            const categorized = new Set();
-
-            if (categories) {
-                categories.forEach(cat => {
-                    groups.set(cat.id, {
-                        name: cat.name,
-                        services: []
-                    });
-                });
-            }
-
-            services.forEach(service => {
-                if (service.category && groups.has(service.category)) {
-                    groups.get(service.category).services.push(service);
-                    categorized.add(service.id);
-                }
-            });
-
-            const uncategorized = services.filter(s => !s.category || !groups.has(s.category));
-            if (uncategorized.length > 0) {
-                groups.set('uncategorized', {
-                    name: '',
-                    services: uncategorized
-                });
-            }
-
-            return groups;
-        }
-
-        async function loadConfig() {
-            try {
-                const response = await fetch('config.json');
-                config = await response.json();
-
-                document.getElementById('siteSubtitle').textContent = config.site.subtitle;
-
-                const list = document.getElementById('servicesList');
-                list.innerHTML = '';
-
-                const groups = groupServicesByCategory(config.services, config.categories);
-
-                if (groups.has('uncategorized')) {
-                    const uncategorized = groups.get('uncategorized');
-                    uncategorized.services.forEach(service => {
-                        const row = createServiceRow(service);
-                        list.appendChild(row);
-                    });
-                    groups.delete('uncategorized');
-                }
-
-                groups.forEach((group, categoryId) => {
-                    const header = createCategoryHeader(group.name);
-                    list.appendChild(header);
-
-                    group.services.forEach(service => {
-                        const row = createServiceRow(service);
-                        list.appendChild(row);
-                    });
-                });
-
-                checkAllServices();
-            } catch (error) {
-                console.error('Failed to load config:', error);
-            }
-        }
-
-        loadConfig();
-
-        setInterval(checkAllServices, 5000);
-    </script>
+    fetch('config.json', { cache: 'no-cache' })
+      .then((r) => r.json())
+      .then((config) => {
+        services = config.services;
+        render(config);
+        refresh();
+        setInterval(refresh, REFRESH_MS);
+      });
+  </script>
 </body>
 </html>

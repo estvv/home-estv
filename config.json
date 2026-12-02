@@ -1,151 +1,187 @@
 {
   "site": {
-    "title": "Home",
-    "subtitle": "Self-Hosted Services Portal"
+    "title": "estv",
+    "subtitle": "Everything I self-host, in one place."
+  },
+  "access": {
+    "public": "Public",
+    "guest": "Guest or account",
+    "account": "estv account",
+    "own": "Own sign-in"
   },
   "categories": [
-    { "id": "me", "name": "Me" },
-    { "id": "core", "name": "Core" },
-    { "id": "projects", "name": "Projects" },
-    { "id": "tools", "name": "Tools" },
-    { "id": "game", "name": "Game" }
+    {
+      "id": "apps",
+      "name": "Apps"
+    },
+    {
+      "id": "tools",
+      "name": "Tools"
+    },
+    {
+      "id": "infra",
+      "name": "Infra"
+    }
   ],
   "services": [
     {
       "id": "about",
-      "name": "About me",
-      "description": "Personal portfolio and resume showcasing career and technical skills",
+      "name": "Portfolio",
+      "description": "Who I am and what I build.",
       "url": "https://estv.fr",
       "checkUrl": "https://estv.fr/health",
-      "category": "me"
-    },
-    {
-      "id": "althea",
-      "name": "Althea",
-      "description": "Freelance web development agency portfolio and services showcase",
-      "url": "https://althea.estv.fr",
-      "checkUrl": "https://althea.estv.fr",
-      "category": "me"
-    },
-    {
-      "id": "home",
-      "name": "Home",
-      "description": "Centralized dashboard portal for accessing all self-hosted services",
-      "url": "https://home.estv.fr",
-      "checkUrl": "https://home.estv.fr",
-      "category": "core"
-    },
-    {
-      "id": "system",
-      "name": "System",
-      "description": "Ultra-lightweight VPS monitoring dashboard with real-time metrics and charts",
-      "url": "https://system.estv.fr",
-      "checkUrl": "https://system.estv.fr/health",
-      "category": "core"
-    },
-    {
-      "id": "status",
-      "name": "Status",
-      "description": "Real-time Docker container monitor and service health management dashboard",
-      "url": "https://status.estv.fr",
-      "checkUrl": "https://status.estv.fr/health",
-      "category": "core"
-    },
-    {
-      "id": "analytics",
-      "name": "Analytics",
-      "description": "Privacy-focused website analytics powered by Umami tracking traffic and user behavior",
-      "url": "https://analytics.estv.fr",
-      "checkUrl": "https://analytics.estv.fr",
-      "category": "core"
-    },
-    {
-      "id": "materials-simulator",
-      "name": "Materials Simulator",
-      "description": "Interactive materials science simulation",
-      "url": "https://materials-simulator.estv.fr",
-      "checkUrl": "https://materials-simulator.estv.fr",
-      "category": "projects"
-    },
-    {
-      "id": "shareo",
-      "name": "Shareo",
-      "description": "Client portal link sharing platform for B2B collaborative content delivery",
-      "url": "https://shareo.fr",
-      "checkUrl": "https://shareo.fr",
-      "category": "projects"
-    },
-    {
-      "id": "openwebui",
-      "name": "Open WebUI",
-      "description": "Self-hosted Openwebui (LLM interface) with custom prompts and homemade AI assistant skill",
-      "url": "https://openwebui.estv.fr",
-      "checkUrl": "https://openwebui.estv.fr/health",
-      "category": "tools"
-    },
-    {
-      "id": "todo",
-      "name": "Todo",
-      "description": "Full-featured task manager with projects, tags, Kanban board, and calendar views",
-      "url": "https://todo.estv.fr",
-      "checkUrl": "https://todo.estv.fr/health",
-      "category": "tools"
-    },
-    {
-      "id": "notes",
-      "name": "Notes",
-      "description": "Minimalist note-taking application with folder organization and auto-save functionality",
-      "url": "https://notes.estv.fr",
-      "checkUrl": "https://notes.estv.fr/health",
-      "category": "tools"
-    },
-    {
-      "id": "news",
-      "name": "News",
-      "description": "ML research aggregator fetching arXiv papers with summaries",
-      "url": "https://news.estv.fr",
-      "checkUrl": "https://news.estv.fr/health",
-      "category": "tools"
-    },
-    {
-      "id": "file",
-      "name": "File",
-      "description": "Temporary file sharing platform with automatic 2-hour deletion and 50MB limit",
-      "url": "https://file.estv.fr",
-      "checkUrl": "https://file.estv.fr/health",
-      "category": "tools"
-    },
-    {
-      "id": "hook",
-      "name": "Hook",
-      "description": "Webhook catcher for debugging and inspecting HTTP requests in real-time",
-      "url": "https://hook.estv.fr",
-      "checkUrl": "https://hook.estv.fr/health",
-      "category": "tools"
-    },
-    {
-      "id": "bookmarks",
-      "name": "Bookmarks",
-      "description": "Self-hosted bookmark manager with folder organization and search functionality",
-      "url": "https://bookmarks.estv.fr",
-      "checkUrl": "https://bookmarks.estv.fr/health",
-      "category": "tools"
-    },
-    {
-      "id": "quizz",
-      "name": "Quizz",
-      "description": "Self-hosted quiz platform",
-      "url": "https://quizz.estv.fr",
-      "checkUrl": "https://quizz.estv.fr/health",
-      "category": "tools"
+      "category": "apps",
+      "access": "public"
     },
     {
       "id": "music",
       "name": "Music",
-      "description": "Self-hosted music games platform",
+      "description": "Music quizzes with friends: daily Songless, blind tests, party nights by QR code.",
       "url": "https://music.estv.fr",
       "checkUrl": "https://music.estv.fr/health",
-      "category": "game"
+      "category": "apps",
+      "access": "account"
+    },
+    {
+      "id": "piano",
+      "name": "Piano",
+      "description": "Play piano in the browser and learn songs as falling notes.",
+      "url": "https://piano.estv.fr",
+      "checkUrl": "https://piano.estv.fr/health",
+      "category": "apps",
+      "access": "guest"
+    },
+    {
+      "id": "learn",
+      "name": "Learn",
+      "description": "Learn any subject, with spaced repetition.",
+      "url": "https://learn.estv.fr",
+      "checkUrl": "https://learn.estv.fr/health",
+      "category": "apps",
+      "access": "guest"
+    },
+    {
+      "id": "quizz",
+      "name": "Quizz",
+      "description": "Lessons, flashcards and quizzes, sorted by category.",
+      "url": "https://quizz.estv.fr",
+      "checkUrl": "https://quizz.estv.fr/health",
+      "category": "apps",
+      "access": "public"
+    },
+    {
+      "id": "materials",
+      "name": "Materials simulator",
+      "description": "Sand, water and gas reacting in real time. Rust compiled to WebAssembly.",
+      "url": "https://materials-simulator.estv.fr",
+      "category": "apps",
+      "access": "public"
+    },
+    {
+      "id": "links",
+      "name": "Links",
+      "description": "Client portals for freelancers: one link, the progress and the resources.",
+      "url": "https://links.estv.fr",
+      "checkUrl": "https://links.estv.fr/health",
+      "category": "apps",
+      "access": "public"
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "description": "Notes in folders, saved as you type.",
+      "url": "https://notes.estv.fr",
+      "checkUrl": "https://notes.estv.fr/health",
+      "category": "tools",
+      "access": "account"
+    },
+    {
+      "id": "todo",
+      "name": "Todo",
+      "description": "Tasks, projects, tags, Kanban and calendar views.",
+      "url": "https://todo.estv.fr",
+      "checkUrl": "https://todo.estv.fr/health",
+      "category": "tools",
+      "access": "account"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "description": "Weekly schedules, to print or share.",
+      "url": "https://calendar.estv.fr",
+      "checkUrl": "https://calendar.estv.fr/health",
+      "category": "tools",
+      "access": "account"
+    },
+    {
+      "id": "bookmarks",
+      "name": "Bookmarks",
+      "description": "Saved links with folders, tags and previews.",
+      "url": "https://bookmarks.estv.fr",
+      "checkUrl": "https://bookmarks.estv.fr/health",
+      "category": "tools",
+      "access": "account"
+    },
+    {
+      "id": "news",
+      "name": "News",
+      "description": "The latest arXiv papers and Hugging Face models, summarised.",
+      "url": "https://news.estv.fr",
+      "checkUrl": "https://news.estv.fr/health",
+      "category": "tools",
+      "access": "public"
+    },
+    {
+      "id": "file",
+      "name": "File",
+      "description": "Temporary file sharing: 50 MB, deleted after 2 hours.",
+      "url": "https://file.estv.fr",
+      "checkUrl": "https://file.estv.fr/health",
+      "category": "tools",
+      "access": "public"
+    },
+    {
+      "id": "hook",
+      "name": "Hook",
+      "description": "Catches webhooks and shows every request live.",
+      "url": "https://hook.estv.fr",
+      "checkUrl": "https://hook.estv.fr/health",
+      "category": "tools",
+      "access": "public"
+    },
+    {
+      "id": "openwebui",
+      "name": "Open WebUI",
+      "description": "A chat interface for language models.",
+      "url": "https://openwebui.estv.fr",
+      "category": "tools",
+      "access": "own"
+    },
+    {
+      "id": "auth",
+      "name": "estv account",
+      "description": "Single sign-on for every app: password, devices, accounts.",
+      "url": "https://auth.estv.fr",
+      "checkUrl": "https://auth.estv.fr/health",
+      "category": "infra",
+      "access": "public"
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "description": "The server's CPU, memory and disk, live.",
+      "url": "https://system.estv.fr",
+      "checkUrl": "https://system.estv.fr/health",
+      "category": "infra",
+      "access": "public"
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics",
+      "description": "Cookie-free visit statistics for the sites (Umami).",
+      "url": "https://analytics.estv.fr",
+      "category": "infra",
+      "access": "own"
     }
   ]
 }
